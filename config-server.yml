@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: config-server
+
+server:
+  port: 8888
+
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/ChSaimanikanta/glowkart-config-repo-pro.git
+          clone-on-start: true
+          default-label: main
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
